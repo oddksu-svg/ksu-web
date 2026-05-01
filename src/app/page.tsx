@@ -1,5 +1,11 @@
 import Image from "next/image";
 
+const mockupNews = [
+  { id: 1, title: "การรับสมัครนักศึกษาใหม่ ประจำปีการศึกษา 2570 รอบ Portfolio", date: "15 พฤศจิกายน 2569", image: "/news1.jpg" },
+  { id: 2, title: "อธิการบดี ม.กาฬสินธุ์ ลงนามความร่วมมือ (MOU) พัฒนาชุมชนอย่างยั่งยืน", date: "2 พฤศจิกายน 2569", image: "/news2.jpg" },
+  { id: 3, title: "ขอเชิญร่วมงานนิทรรศการวิชาการ 'นวัตกรรมเพื่อท้องถิ่น'", date: "25 ตุลาคม 2569", image: "/news3.jpg" }
+];
+
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col font-body text-gray-800">
@@ -80,15 +86,15 @@ export default function Home() {
             <div className="flex flex-col gap-6">
               <h2 className="font-heading text-2xl font-bold text-ksu-navy border-b-2 border-ksu-primary pb-2 inline-block">ข่าวสาร</h2>
               <div className="space-y-4">
-                {[1, 2, 3].map((item) => (
-                  <div key={item} className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden flex cursor-pointer">
+                {mockupNews.map((news) => (
+                  <div key={news.id} className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden flex cursor-pointer">
                     <div className="w-1/3 bg-gray-200 min-h-[100px] relative">
-                      <Image src="/ksu.png" alt="News Image" fill className="object-cover" />
+                      <Image src={news.image} alt={news.title} fill className="object-cover" />
                     </div>
                     <div className="w-2/3 p-4 flex flex-col justify-between">
                       <div>
-                        <p className="text-xs text-gray-500 mb-1">10 พฤษภาคม 2569</p>
-                        <h3 className="font-heading font-medium text-sm text-gray-800 line-clamp-2">KSU Open House 2026 เปิดบ้านมหาวิทยาลัยกาฬสินธุ์</h3>
+                        <p className="text-xs text-gray-500 mb-1">{news.date}</p>
+                        <h3 className="font-heading font-medium text-sm text-gray-800 line-clamp-2">{news.title}</h3>
                       </div>
                       <a href="#" className="text-ksu-primary text-xs mt-2 hover:underline">อ่านเพิ่มเติม &rarr;</a>
                     </div>
